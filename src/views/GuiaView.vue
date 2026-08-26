@@ -281,13 +281,13 @@
                 <p class="text-body-2 text-medium-emphasis">A frequência representa o quanto um padrão semelhante ocorre na população.</p>
                 <p class="text-body-2 text-medium-emphasis mt-2">Quanto menor a frequência, menor a POPD e maior o potencial individualizador do padrão dentário.</p>
                 <div class="text-subtitle-1 font-weight-bold mt-4 mb-3 c-primary">Classificação da Probabilidade de Ocorrência do Padrão Dentário (POPD)</div>
-                <div class="raridades-grid mt-1">
-                  <template v-for="r in raridades" :key="r.nome">
-                    <span class="g-dot" :style="{ background: r.color }" />
-                    <span class="text-caption font-weight-medium">{{ r.nome }}</span>
-                    <span class="text-caption text-medium-emphasis">{{ r.faixa }}</span>
-                    <span class="text-caption text-disabled">{{ r.desc }}</span>
-                  </template>
+                <div class="d-flex flex-wrap justify-center gap-3 mt-2">
+                  <div v-for="r in raridades" :key="r.nome" class="popd-tile text-center">
+                    <span class="g-dot mx-auto mb-1" :style="{ background: r.color }" style="display:block" />
+                    <div class="text-caption font-weight-bold">{{ r.nome }}</div>
+                    <div class="text-caption text-medium-emphasis">{{ r.faixa }}</div>
+                    <div class="text-caption text-disabled mt-1">{{ r.desc }}</div>
+                  </div>
                 </div>
               </v-card-text>
             </v-card>
@@ -817,13 +817,11 @@ const negativas = [
   max-width: 68px;
 }
 
-/* ── Raridades grid ── */
-.raridades-grid {
-  display: grid;
-  grid-template-columns: 13px auto auto 1fr;
-  align-items: center;
-  column-gap: 10px;
-  row-gap: 6px;
+/* ── POPD tiles ── */
+.popd-tile {
+  min-width: 110px;
+  max-width: 140px;
+  padding: 8px 4px;
 }
 
 /* ── Dot ── */
