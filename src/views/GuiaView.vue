@@ -280,7 +280,7 @@
                 <div class="text-subtitle-2 font-weight-bold mb-2">Interpretação</div>
                 <p class="text-body-2 text-medium-emphasis">A frequência representa o quanto um padrão semelhante ocorre na população.</p>
                 <p class="text-body-2 text-medium-emphasis mt-2">Quanto menor a frequência, maior a raridade do perfil e maior seu potencial individualizador.</p>
-                <div class="text-subtitle-2 font-weight-bold mt-4 mb-3 c-primary">Classificação de raridade</div>
+                <div class="text-subtitle-2 font-weight-bold mt-4 mb-3 c-primary">Classificação da Probabilidade de Ocorrência do Padrão Dentário (POPD)</div>
                 <div v-for="r in raridades" :key="r.nome" class="d-flex align-center mb-2" style="gap:8px">
                   <span class="g-dot" :style="{ background: r.color }" />
                   <span class="text-caption font-weight-medium" style="min-width:100px">{{ r.faixa }}</span>
