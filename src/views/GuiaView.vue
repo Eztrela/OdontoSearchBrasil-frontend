@@ -45,7 +45,7 @@
           <span class="secao-num">1</span>
           <h2 class="secao-titulo">Primeiros passos</h2>
         </div>
-        <p class="secao-desc">Conheça a plataforma e seus principais recursos.</p>
+        <p class="secao-desc text-body-2 text-medium-emphasis">Conheça a plataforma e seus principais recursos.</p>
 
         <v-row class="mt-4">
           <v-col v-for="f in feat1" :key="f.titulo" cols="12" sm="6">
@@ -68,7 +68,7 @@
           <span class="secao-num">2</span>
           <h2 class="secao-titulo">Nova busca</h2>
         </div>
-        <p class="secao-desc">Preencha as informações administrativas da pesquisa e aplique os filtros desejados.</p>
+        <p class="secao-desc text-body-2 text-medium-emphasis">Preencha as informações administrativas da pesquisa e aplique os filtros desejados.</p>
 
         <div class="mock-grid-2 mt-4">
           <!-- Form mockup -->
@@ -123,7 +123,7 @@
           <div style="display:flex; flex-direction:column; gap:12px">
             <v-card variant="outlined" rounded="lg">
               <v-card-text class="pa-4">
-                <div class="text-subtitle-2 font-weight-bold mb-3 c-primary">Exemplo preenchido</div>
+                <div class="text-subtitle-1 font-weight-bold mb-3 c-primary">Exemplo preenchido</div>
                 <div class="text-body-2 mb-1"><strong>Ano:</strong> 2026</div>
                 <div class="text-body-2 mb-1"><strong>Número:</strong> 1010</div>
                 <div class="text-body-2 mb-1"><strong>Sexo:</strong> Ambos</div>
@@ -134,7 +134,7 @@
               <v-card-text class="pa-4 d-flex align-start" style="gap: 12px">
                 <v-icon color="primary" size="18" class="flex-shrink-0">mdi-lightbulb-outline</v-icon>
                 <div>
-                  <div class="text-caption font-weight-semibold c-primary">Dica</div>
+                  <div class="text-caption font-weight-medium c-primary">Dica</div>
                   <div class="text-caption text-medium-emphasis mt-1">Os filtros permitem refinar a busca conforme o perfil do indivíduo examinado, tornando o resultado ainda mais preciso.</div>
                 </div>
               </v-card-text>
@@ -149,7 +149,7 @@
           <span class="secao-num">3</span>
           <h2 class="secao-titulo">Como preencher o odontograma</h2>
         </div>
-        <p class="secao-desc">Clique em cada dente no diagrama e selecione a condição correspondente. Repita o processo para todos os dentes conhecidos.</p>
+        <p class="secao-desc text-body-2 text-medium-emphasis">Clique em cada dente no diagrama e selecione a condição correspondente. Repita o processo para todos os dentes conhecidos.</p>
 
         <div class="mock-grid-2 mt-4">
           <v-card variant="outlined" rounded="lg">
@@ -165,7 +165,7 @@
           <div>
             <v-card variant="outlined" rounded="lg">
               <v-card-text class="pa-4">
-                <div class="text-subtitle-2 font-weight-bold mb-4 c-primary">Exemplo de preenchimento</div>
+                <div class="text-subtitle-1 font-weight-bold mb-4 c-primary">Exemplo de preenchimento</div>
                 <div v-for="item in contagem3" :key="item.label" class="d-flex align-center mb-3" style="gap: 10px">
                   <span class="g-dot" :style="{ background: item.color }" />
                   <span class="text-body-2">{{ item.count }} {{ item.label }}</span>
@@ -187,7 +187,7 @@
           <span class="secao-num">4</span>
           <h2 class="secao-titulo">Significado das cores</h2>
         </div>
-        <p class="secao-desc">Cada cor representa uma condição dentária específica.</p>
+        <p class="secao-desc text-body-2 text-medium-emphasis">Cada cor representa uma condição dentária específica.</p>
 
         <v-card variant="outlined" rounded="lg" class="mt-4">
           <v-card-text class="pa-4">
@@ -226,13 +226,13 @@
           <span class="secao-num">5</span>
           <h2 class="secao-titulo">Como interpretar os resultados</h2>
         </div>
-        <p class="secao-desc">Após calcular, o sistema apresentará a frequência estimada do padrão odontológico na população brasileira.</p>
+        <p class="secao-desc text-body-2 text-medium-emphasis">Após calcular, o sistema apresentará a frequência estimada do padrão odontológico na população brasileira.</p>
 
         <div class="mock-grid-2 mt-4">
           <!-- Result card mockup -->
           <v-card variant="outlined" rounded="lg">
             <v-card-text class="pa-4">
-              <div class="text-subtitle-2 font-weight-bold">Resultado da análise</div>
+              <div class="text-subtitle-1 font-weight-bold">Resultado da análise</div>
               <div class="text-caption text-medium-emphasis mb-3">Identificação por padrão dentário</div>
               <div class="text-body-2 mb-1 d-flex align-center" style="gap:6px"><v-icon size="14">mdi-account-outline</v-icon> Examinador: <strong>Adhalida</strong></div>
               <div class="text-body-2 mb-1 d-flex align-center" style="gap:6px"><v-icon size="14">mdi-file-document-outline</v-icon> Número do exame (NIC): <strong>2026/1010</strong></div>
@@ -277,10 +277,10 @@
           <div style="display:flex; flex-direction:column; gap:12px">
             <v-card variant="outlined" rounded="lg">
               <v-card-text class="pa-4">
-                <div class="text-subtitle-2 font-weight-bold mb-2">Interpretação</div>
+                <div class="text-subtitle-1 font-weight-bold mb-2">Interpretação</div>
                 <p class="text-body-2 text-medium-emphasis">A frequência representa o quanto um padrão semelhante ocorre na população.</p>
                 <p class="text-body-2 text-medium-emphasis mt-2">Quanto menor a frequência, maior a raridade do perfil e maior seu potencial individualizador.</p>
-                <div class="text-subtitle-2 font-weight-bold mt-4 mb-3 c-primary">Classificação da Probabilidade de Ocorrência do Padrão Dentário (POPD)</div>
+                <div class="text-subtitle-1 font-weight-bold mt-4 mb-3 c-primary">Classificação da Probabilidade de Ocorrência do Padrão Dentário (POPD)</div>
                 <div v-for="r in raridades" :key="r.nome" class="d-flex align-center mb-2" style="gap:8px">
                   <span class="g-dot" :style="{ background: r.color }" />
                   <span class="text-caption font-weight-medium" style="min-width:100px">{{ r.faixa }}</span>
@@ -309,7 +309,7 @@
           <span class="secao-num">6</span>
           <h2 class="secao-titulo">Histórico de buscas</h2>
         </div>
-        <p class="secao-desc">
+        <p class="secao-desc text-body-2 text-medium-emphasis">
           Acesse todas as pesquisas realizadas anteriormente na aba <strong>Histórico</strong>.
           É possível visualizar os detalhes, revisar os dados informados e replicar buscas, se necessário.
         </p>
@@ -318,7 +318,7 @@
           <v-card-text class="pa-4">
             <div class="d-flex align-center mb-4">
               <v-icon size="20" class="mr-2">mdi-history</v-icon>
-              <span class="text-subtitle-2 font-weight-bold">Histórico de Buscas</span>
+              <span class="text-subtitle-1 font-weight-bold">Histórico de Buscas</span>
               <v-spacer />
               <v-btn size="small" variant="outlined" prepend-icon="mdi-refresh">ATUALIZAR</v-btn>
             </div>
@@ -367,7 +367,7 @@
           <span class="secao-num">7</span>
           <h2 class="secao-titulo">Boas práticas</h2>
         </div>
-        <p class="secao-desc">Siga estas recomendações para obter resultados mais precisos e confiáveis.</p>
+        <p class="secao-desc text-body-2 text-medium-emphasis">Siga estas recomendações para obter resultados mais precisos e confiáveis.</p>
 
         <div class="boas-grid mt-4">
           <!-- Checkmarks -->
@@ -587,7 +587,7 @@ const boasPraticas = [
   'Informe apenas condições observadas com segurança no exame.',
   'Utilize "Ignorar (/)" quando a condição do dente não puder ser determinada.',
   'Preencha todos os dentes e todos os espaços com a condição correspondente.',
-  'Revise o odontograma antes de calcular a frequência.',
+  'Revise o diagrama odontológico antes de calcular a frequência.',
   'Quanto maior o número de dentes corretamente registrados, maior a precisão da frequência estimada.',
 ]
 
@@ -640,7 +640,7 @@ const negativas = [
 }
 
 .sidebar-item:hover { background: rgba(0, 0, 0, 0.04); }
-.sidebar-item--active { background: rgba(26, 92, 106, 0.08); }
+.sidebar-item--active { background: rgba(var(--v-theme-primary), 0.08); }
 
 .sidebar-badge {
   display: flex;
@@ -659,8 +659,8 @@ const negativas = [
 }
 
 .sidebar-badge--active {
-  background: #1A5C6A;
-  border-color: #1A5C6A;
+  background: rgb(var(--v-theme-primary));
+  border-color: rgb(var(--v-theme-primary));
   color: #fff;
 }
 
@@ -674,11 +674,11 @@ const negativas = [
 
 .sidebar-item--active .sidebar-label {
   font-weight: 600;
-  color: #1A5C6A;
+  color: rgb(var(--v-theme-primary));
 }
 
 .sidebar-arrow { color: #9E9E9E; flex-shrink: 0; }
-.sidebar-item--active .sidebar-arrow { color: #1A5C6A; }
+.sidebar-item--active .sidebar-arrow { color: rgb(var(--v-theme-primary)); }
 
 /* ── Main ── */
 .guia-main { flex: 1; min-width: 0; }
@@ -708,7 +708,7 @@ const negativas = [
   width: 28px;
   height: 28px;
   border-radius: 50%;
-  background: #1A5C6A;
+  background: rgb(var(--v-theme-primary));
   color: #fff;
   font-size: 13px;
   font-weight: 700;
@@ -717,18 +717,15 @@ const negativas = [
 }
 
 .secao-titulo {
-  font-size: 1.2rem;
+  font-size: 1.15rem;
   font-weight: 700;
-  color: #1A5C6A;
+  color: rgb(var(--v-theme-primary));
   line-height: 1.2;
   margin: 0;
 }
 
 .secao-desc {
-  font-size: 0.875rem;
-  color: rgba(0, 0, 0, 0.6);
   margin: 0;
-  line-height: 1.5;
 }
 
 /* ── 2-col grid ── */
@@ -825,7 +822,7 @@ const negativas = [
 }
 
 /* ── Primary color ── */
-.c-primary { color: #1A5C6A; }
+.c-primary { color: rgb(var(--v-theme-primary)); }
 
 /* ── Faixas field mockup ── */
 .fake-outlined-field {
