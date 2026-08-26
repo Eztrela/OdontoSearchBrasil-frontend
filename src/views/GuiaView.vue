@@ -281,27 +281,14 @@
                 <p class="text-body-2 text-medium-emphasis">A frequência representa o quanto um padrão semelhante ocorre na população.</p>
                 <p class="text-body-2 text-medium-emphasis mt-2">Quanto menor a frequência, menor a POPD e maior o potencial individualizador do padrão dentário.</p>
                 <div class="text-subtitle-1 font-weight-bold mt-4 mb-3 c-primary">Classificação da Probabilidade de Ocorrência do Padrão Dentário (POPD)</div>
-                <v-table density="compact" class="mt-2 popd-table">
-                  <thead>
-                    <tr>
-                      <th class="text-caption font-weight-bold">POPD</th>
-                      <th class="text-caption font-weight-bold">Frequência</th>
-                      <th class="text-caption font-weight-bold">Potencial individualizador</th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    <tr v-for="r in raridades" :key="r.nome">
-                      <td>
-                        <div class="d-flex align-center gap-2">
-                          <span class="g-dot flex-shrink-0" :style="{ background: r.color }" />
-                          <span class="text-caption font-weight-medium">{{ r.nome }}</span>
-                        </div>
-                      </td>
-                      <td class="text-caption text-medium-emphasis">{{ r.faixa }}</td>
-                      <td class="text-caption text-medium-emphasis">{{ r.desc }}</td>
-                    </tr>
-                  </tbody>
-                </v-table>
+                <div class="popd-table mt-2">
+                  <template v-for="r in raridades" :key="r.nome">
+                    <span class="g-dot" :style="{ background: r.color }" />
+                    <span class="text-caption font-weight-medium">{{ r.nome }}</span>
+                    <span class="text-caption text-medium-emphasis">{{ r.faixa }}</span>
+                    <span class="text-caption text-disabled">{{ r.desc }}</span>
+                  </template>
+                </div>
               </v-card-text>
             </v-card>
             <v-alert type="warning" variant="tonal" rounded="lg" icon="mdi-alert-outline" density="compact">
@@ -831,12 +818,12 @@ const negativas = [
 }
 
 /* ── POPD table ── */
-.popd-table th,
-.popd-table td {
-  white-space: nowrap;
-}
-.popd-table td:last-child {
-  white-space: normal;
+.popd-table {
+  display: grid;
+  grid-template-columns: 13px auto auto 1fr;
+  align-items: center;
+  column-gap: 10px;
+  row-gap: 5px;
 }
 
 /* ── Dot ── */
