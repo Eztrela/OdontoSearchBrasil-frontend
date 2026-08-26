@@ -535,10 +535,11 @@ const cores = [
 // ── Section 5 ─────────────────────────────────────────────────────────────────
 
 const raridades = [
-  { color: '#9E9E9E', faixa: '≥ 1%',          nome: 'Muito comum', desc: 'Baixo potencial individualizador' },
-  { color: '#4CAF50', faixa: '0,1% a 0,99%',  nome: 'Comum',       desc: 'Potencial individualizador moderado' },
-  { color: '#FF9800', faixa: '0,01% a 0,99%', nome: 'Raro',        desc: 'Alto potencial individualizador' },
-  { color: '#F44336', faixa: '< 0,01%',       nome: 'Muito raro',  desc: 'Muito alto potencial individualizador' },
+  { color: '#F44336', faixa: '≤ 0,01% ou sem correspondências', nome: 'POPD Muito Alta',  desc: 'Muito alto potencial individualizador' },
+  { color: '#FF5722', faixa: '> 0,01% e ≤ 0,1%',              nome: 'POPD Alta',         desc: 'Alto potencial individualizador' },
+  { color: '#FB8C00', faixa: '> 0,1% e ≤ 1%',                 nome: 'POPD Moderada',     desc: 'Potencial individualizador moderado' },
+  { color: '#4CAF50', faixa: '> 1% e ≤ 10%',                  nome: 'POPD Baixa',        desc: 'Baixo potencial individualizador' },
+  { color: '#607D8B', faixa: '> 10%',                          nome: 'POPD Muito Baixa',  desc: 'Muito baixo potencial individualizador' },
 ]
 
 // ── Section 6 ─────────────────────────────────────────────────────────────────
