@@ -155,8 +155,8 @@
           <v-card variant="outlined" rounded="lg">
             <v-card-text class="pa-3">
               <div class="d-flex justify-center mb-3" style="gap: 8px">
-                <v-btn color="primary" variant="tonal" size="small" prepend-icon="mdi-checkbox-multiple-marked-outline" disabled>Arcada Superior</v-btn>
-                <v-btn color="primary" variant="tonal" size="small" prepend-icon="mdi-checkbox-multiple-marked-outline" disabled>Arcada Inferior</v-btn>
+                <v-btn color="primary" variant="tonal" size="small" prepend-icon="mdi-checkbox-multiple-marked-outline">Arcada Superior</v-btn>
+                <v-btn color="primary" variant="tonal" size="small" prepend-icon="mdi-checkbox-multiple-marked-outline">Arcada Inferior</v-btn>
               </div>
               <Odontogram mode="readonly" :dentes="dentes3" />
             </v-card-text>
@@ -386,8 +386,8 @@
             <v-card-text class="pa-3">
               <div class="text-caption font-weight-medium text-center mb-2 c-primary">Exemplo de uso recomendado</div>
               <div class="d-flex justify-center mb-2" style="gap:4px">
-                <v-btn color="primary" variant="tonal" size="x-small" prepend-icon="mdi-checkbox-multiple-marked-outline" disabled>ARCADA SUPERIOR</v-btn>
-                <v-btn color="primary" variant="tonal" size="x-small" prepend-icon="mdi-checkbox-multiple-marked-outline" disabled>ARCADA INFERIOR</v-btn>
+                <v-btn color="primary" variant="tonal" size="x-small" prepend-icon="mdi-checkbox-multiple-marked-outline">ARCADA SUPERIOR</v-btn>
+                <v-btn color="primary" variant="tonal" size="x-small" prepend-icon="mdi-checkbox-multiple-marked-outline">ARCADA INFERIOR</v-btn>
               </div>
               <Odontogram mode="readonly" :dentes="dentesBom" />
             </v-card-text>
@@ -399,8 +399,8 @@
               <div class="text-caption font-weight-medium text-center mb-1" style="color:#F44336">Exemplo NÃO recomendado</div>
               <div class="text-caption text-center text-medium-emphasis mb-2">Registro incompleto ou impreciso</div>
               <div class="d-flex justify-center mb-2" style="gap:4px">
-                <v-btn color="error" variant="tonal" size="x-small" prepend-icon="mdi-checkbox-multiple-marked-outline" disabled>ARCADA SUPERIOR</v-btn>
-                <v-btn color="error" variant="tonal" size="x-small" prepend-icon="mdi-checkbox-multiple-marked-outline" disabled>ARCADA INFERIOR</v-btn>
+                <v-btn color="error" variant="tonal" size="x-small" prepend-icon="mdi-checkbox-multiple-marked-outline">ARCADA SUPERIOR</v-btn>
+                <v-btn color="error" variant="tonal" size="x-small" prepend-icon="mdi-checkbox-multiple-marked-outline">ARCADA INFERIOR</v-btn>
               </div>
               <Odontogram mode="readonly" :dentes="dentesRuim" />
               <div class="mt-3">
