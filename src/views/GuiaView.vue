@@ -330,7 +330,7 @@
                     <th>Examinador</th>
                     <th>Data</th>
                     <th>Frequência</th>
-                    <th>Raridade</th>
+                    <th>POPD *</th>
                     <th>Corresp. / Total</th>
                     <th></th>
                   </tr>
@@ -348,7 +348,10 @@
                 </tbody>
               </v-table>
             </div>
-            <div class="d-flex align-center justify-end mt-3" style="gap:8px">
+            <p class="text-caption text-medium-emphasis mt-3 mb-1 ml-1">
+              * POPD: Probabilidade de Ocorrência do Padrão Dentário
+            </p>
+            <div class="d-flex align-center justify-end mt-2" style="gap:8px">
               <span class="text-caption text-medium-emphasis">Items per page:</span>
               <v-select :items="['10']" model-value="10" density="compact" variant="outlined" hide-details readonly style="max-width:70px" />
               <span class="text-caption text-medium-emphasis">1–3 of 3</span>

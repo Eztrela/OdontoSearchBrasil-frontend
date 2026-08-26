@@ -75,6 +75,10 @@
       </v-data-table>
     </v-card>
 
+    <p class="text-caption text-medium-emphasis mt-2 ml-1">
+      * POPD: Probabilidade de Ocorrência do Padrão Dentário
+    </p>
+
     <!-- Error snackbar -->
     <v-snackbar v-model="snackbar" color="error" timeout="5000">
       {{ snackbarMsg }}
@@ -103,7 +107,7 @@ const headers = [
   { title: 'Examinador', key: 'examinador', sortable: true },
   { title: 'Data', key: 'criadoEm', sortable: true },
   { title: 'Frequência', key: 'frequenciaPercent', sortable: true },
-  { title: 'Raridade', key: 'raridade', sortable: false },
+  { title: 'POPD *', key: 'raridade', sortable: false },
   { title: 'Corresp. / Total', key: 'matches', sortable: false },
   { title: '', key: 'actions', sortable: false, align: 'end' as const },
 ]
