@@ -279,13 +279,15 @@
               <v-card-text class="pa-4">
                 <div class="text-subtitle-1 font-weight-bold mb-2">Interpretação</div>
                 <p class="text-body-2 text-medium-emphasis">A frequência representa o quanto um padrão semelhante ocorre na população.</p>
-                <p class="text-body-2 text-medium-emphasis mt-2">Quanto menor a frequência, maior a raridade do perfil e maior seu potencial individualizador.</p>
+                <p class="text-body-2 text-medium-emphasis mt-2">Quanto menor a frequência, menor a POPD e maior o potencial individualizador do padrão dentário.</p>
                 <div class="text-subtitle-1 font-weight-bold mt-4 mb-3 c-primary">Classificação da Probabilidade de Ocorrência do Padrão Dentário (POPD)</div>
-                <div v-for="r in raridades" :key="r.nome" class="d-flex align-center mb-2" style="gap:8px">
-                  <span class="g-dot" :style="{ background: r.color }" />
-                  <span class="text-caption font-weight-medium" style="min-width:100px">{{ r.faixa }}</span>
-                  <span class="text-caption">{{ r.nome }}</span>
-                  <span class="text-caption text-medium-emphasis">&nbsp;&nbsp;{{ r.desc }}</span>
+                <div class="raridades-grid mt-1">
+                  <template v-for="r in raridades" :key="r.nome">
+                    <span class="g-dot" :style="{ background: r.color }" />
+                    <span class="text-caption font-weight-medium">{{ r.nome }}</span>
+                    <span class="text-caption text-medium-emphasis">{{ r.faixa }}</span>
+                    <span class="text-caption text-disabled">{{ r.desc }}</span>
+                  </template>
                 </div>
               </v-card-text>
             </v-card>
@@ -813,6 +815,15 @@ const negativas = [
   line-height: 1.2;
   color: rgba(0, 0, 0, 0.6);
   max-width: 68px;
+}
+
+/* ── Raridades grid ── */
+.raridades-grid {
+  display: grid;
+  grid-template-columns: 13px auto auto 1fr;
+  align-items: center;
+  column-gap: 10px;
+  row-gap: 6px;
 }
 
 /* ── Dot ── */
