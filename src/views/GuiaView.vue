@@ -70,7 +70,7 @@
         </div>
         <p class="secao-desc text-body-2 text-medium-emphasis">Preencha as informações administrativas da pesquisa e aplique os filtros desejados.</p>
 
-        <div class="mock-grid-2 mt-4">
+        <div inert class="mock-grid-2 mt-4">
           <!-- Form mockup -->
           <v-card variant="outlined" rounded="lg">
             <v-card-text class="pa-4">
@@ -151,7 +151,7 @@
         </div>
         <p class="secao-desc text-body-2 text-medium-emphasis">Clique em cada dente no diagrama e selecione a condição correspondente. Repita o processo para todos os dentes conhecidos.</p>
 
-        <div class="mock-grid-2 mt-4">
+        <div inert class="mock-grid-2 mt-4">
           <v-card variant="outlined" rounded="lg">
             <v-card-text class="pa-3">
               <div class="d-flex justify-center mb-3" style="gap: 8px">
@@ -228,7 +228,7 @@
         </div>
         <p class="secao-desc text-body-2 text-medium-emphasis">Após calcular, o sistema apresentará a frequência estimada do padrão odontológico na população brasileira.</p>
 
-        <div class="mock-grid-2 mt-4">
+        <div inert class="mock-grid-2 mt-4">
           <!-- Result card mockup -->
           <v-card variant="outlined" rounded="lg">
             <v-card-text class="pa-4">
@@ -295,7 +295,7 @@
           </div>
         </div>
 
-        <div class="dica-bar mt-4">
+        <div inert class="dica-bar mt-4">
           <v-icon size="18" color="primary">mdi-lightbulb-outline</v-icon>
           <span class="text-body-2 ml-2"><strong>Dica</strong> &nbsp; Use o botão "Exportar PDF" para salvar o relatório completo</span>
           <v-spacer />
@@ -314,7 +314,7 @@
           É possível visualizar os detalhes, revisar os dados informados e replicar buscas, se necessário.
         </p>
 
-        <v-card variant="outlined" rounded="lg" class="mt-4">
+        <v-card inert variant="outlined" rounded="lg" class="mt-4">
           <v-card-text class="pa-4">
             <div class="d-flex align-center mb-4">
               <v-icon size="20" class="mr-2">mdi-history</v-icon>
@@ -372,7 +372,7 @@
         </div>
         <p class="secao-desc text-body-2 text-medium-emphasis">Siga estas recomendações para obter resultados mais precisos e confiáveis.</p>
 
-        <div class="boas-grid mt-4">
+        <div inert class="boas-grid mt-4">
           <!-- Checkmarks -->
           <div>
             <div v-for="item in boasPraticas" :key="item" class="d-flex align-start mb-3" style="gap:10px">
@@ -865,6 +865,13 @@ const negativas = [
 
 /* ── Bad example card ── */
 .bad-card { border-color: #F44336 !important; }
+
+/* ── Mockup: bloqueia toda interação ── */
+[inert], [inert] * {
+  pointer-events: none !important;
+  cursor: default !important;
+  user-select: none !important;
+}
 
 /* ── Responsive ── */
 @media (max-width: 1100px) {
