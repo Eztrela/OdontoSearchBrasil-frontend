@@ -284,10 +284,8 @@
                 <div class="popd-table mt-2">
                   <template v-for="r in raridades" :key="r.nome">
                     <span class="g-dot" :style="{ background: r.color }" />
-                    <div>
-                      <div class="text-caption font-weight-medium">{{ r.nome }}</div>
-                      <div class="text-caption text-medium-emphasis">{{ r.faixa }}</div>
-                    </div>
+                    <span class="text-caption font-weight-medium">{{ r.nome }}</span>
+                    <span class="text-caption text-medium-emphasis">{{ r.faixa }}</span>
                     <span class="text-caption text-disabled">{{ r.desc }}</span>
                   </template>
                 </div>
@@ -822,10 +820,10 @@ const negativas = [
 /* ── POPD table ── */
 .popd-table {
   display: grid;
-  grid-template-columns: 13px auto 1fr;
+  grid-template-columns: 13px auto auto 1fr;
   align-items: center;
-  column-gap: 12px;
-  row-gap: 6px;
+  column-gap: 10px;
+  row-gap: 5px;
 }
 
 /* ── Dot ── */
