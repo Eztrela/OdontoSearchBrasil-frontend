@@ -7,8 +7,8 @@
         <v-list-item prepend-icon="mdi-home-outline" title="Início" href="/#inicio" rounded="lg" @click="drawer = false" />
         <v-list-item prepend-icon="mdi-information-outline" title="Sobre" href="/#sobre" rounded="lg" @click="drawer = false" />
         <v-list-item prepend-icon="mdi-help-circle-outline" title="Como Funciona" href="/#como-funciona" rounded="lg" @click="drawer = false" />
-        <v-list-item prepend-icon="mdi-book-open-outline" title="Saiba mais" :to="{ name: 'guia' }" rounded="lg" />
         <v-list-item prepend-icon="mdi-email-outline" title="Contato" href="/#contato" rounded="lg" @click="drawer = false" />
+        <v-list-item prepend-icon="mdi-book-open-outline" title="Guia do Usuário" :to="{ name: 'guia' }" rounded="lg" />
 
         <v-divider class="my-2" />
 
@@ -46,8 +46,8 @@
           <a href="/#inicio" :class="['nav-lnk', { 'nav-lnk--active': activeSection === 'inicio' }]">Início</a>
           <a href="/#sobre" :class="['nav-lnk', { 'nav-lnk--active': activeSection === 'sobre' }]">Sobre</a>
           <a href="/#como-funciona" :class="['nav-lnk', { 'nav-lnk--active': activeSection === 'como-funciona' }]">Como Funciona</a>
-          <RouterLink :to="{ name: 'guia' }" :class="['nav-lnk', { 'nav-lnk--active': activeSection === 'guia' }]">Saiba mais</RouterLink>
           <a href="/#contato" :class="['nav-lnk', { 'nav-lnk--active': activeSection === 'contato' }]">Contato</a>
+          <RouterLink :to="{ name: 'guia' }" :class="['nav-lnk', { 'nav-lnk--active': activeSection === 'guia' }]">Guia do Usuário</RouterLink>
         </nav>
 
         <span class="nav-spacer" />
@@ -165,6 +165,10 @@ const activeSection = ref('inicio')
 let scrollCleanup: (() => void) | null = null
 
 function detectSection() {
+  if (window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 50) {
+    activeSection.value = 'contato'
+    return
+  }
   const scrollPos = window.scrollY + 90
   for (const id of ANCHOR_SECTIONS) {
     const el = document.getElementById(id)

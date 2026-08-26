@@ -210,7 +210,6 @@
             <ul class="footer-list">
               <li><a href="#inicio" class="footer-link">Início</a></li>
               <li><a href="#sobre" class="footer-link">Sobre</a></li>
-              <li><a href="#plataforma" class="footer-link">Plataforma</a></li>
               <li><a href="#como-funciona" class="footer-link">Como Funciona</a></li>
               <li><a href="#contato" class="footer-link">Contato</a></li>
             </ul>
