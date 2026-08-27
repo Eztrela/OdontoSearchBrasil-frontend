@@ -234,7 +234,7 @@
             <v-card-text class="pa-4">
               <div class="text-subtitle-1 font-weight-bold">Resultado da análise</div>
               <div class="text-caption text-medium-emphasis mb-3">Identificação por padrão dentário</div>
-              <div class="text-body-2 mb-1 d-flex align-center" style="gap:6px"><v-icon size="14">mdi-account-outline</v-icon> Examinador: <strong>Adhalida</strong></div>
+              <div class="text-body-2 mb-1 d-flex align-center" style="gap:6px"><v-icon size="14">mdi-account-outline</v-icon> Examinador: <strong>Pesquisador</strong></div>
               <div class="text-body-2 mb-1 d-flex align-center" style="gap:6px"><v-icon size="14">mdi-file-document-outline</v-icon> Número do exame (NIC): <strong>2026/1010</strong></div>
               <div class="text-body-2 mb-1 d-flex align-center" style="gap:6px"><v-icon size="14">mdi-badge-account-outline</v-icon> Matrícula: <strong>0004</strong></div>
               <div class="text-body-2 mb-3 d-flex align-center" style="gap:6px"><v-icon size="14">mdi-domain</v-icon> Instituição: <strong>Numol/IPC – João Pessoa</strong></div>
