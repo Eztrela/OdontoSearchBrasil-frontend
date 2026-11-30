@@ -88,6 +88,9 @@
             >
               Calcular Frequência
             </v-btn>
+            <p v-if="todosIgnorados" class="text-caption text-error mt-2 mb-0">
+              Informe a condição de ao menos um dente. Dentes ignorados não entram no cálculo.
+            </p>
           </v-card-text>
         </v-card>
       </v-col>
@@ -196,8 +199,15 @@ const selectedCount = computed(
   () => teeth.value.filter((t) => t.statusInformado !== null || t.ignorar).length,
 )
 
+// Dentes com condição informada (os ignorados não entram no cálculo)
+const avaliadosCount = computed(
+  () => teeth.value.filter((t) => t.statusInformado !== null && !t.ignorar).length,
+)
+
+const todosIgnorados = computed(() => selectedCount.value > 0 && avaliadosCount.value === 0)
+
 const canSubmit = computed(
-  () => nicValid.value && selectedCount.value > 0,
+  () => nicValid.value && avaliadosCount.value > 0,
 )
 
 // ─── Handlers ─────────────────────────────────────────────────────────────────

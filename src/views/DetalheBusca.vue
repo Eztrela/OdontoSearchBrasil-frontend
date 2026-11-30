@@ -220,6 +220,9 @@
         </v-card-text>
 
         <v-card-actions class="pa-3 pt-0">
+          <span v-if="editSelectedCount > 0 && editAvaliadosCount === 0" class="text-caption text-error">
+            Informe a condição de ao menos um dente. Dentes ignorados não entram no cálculo.
+          </span>
           <v-spacer />
           <v-btn variant="text" :disabled="recalcLoading" @click="editDialog = false">Cancelar</v-btn>
           <v-btn
@@ -227,7 +230,7 @@
             variant="flat"
             prepend-icon="mdi-calculator"
             :loading="recalcLoading"
-            :disabled="editSelectedCount === 0"
+            :disabled="editAvaliadosCount === 0"
             @click="recalcular"
           >
             Recalcular
@@ -324,6 +327,11 @@ function toggleTodas() {
 
 const editSelectedCount = computed(
   () => editTeeth.value.filter((t) => t.statusInformado !== null || t.ignorar).length,
+)
+
+// Dentes com condição informada (os ignorados não entram no cálculo)
+const editAvaliadosCount = computed(
+  () => editTeeth.value.filter((t) => t.statusInformado !== null && !t.ignorar).length,
 )
 
 function reverseMapFaixas(idadeMin?: number | null, idadeMax?: number | null): string[] {
