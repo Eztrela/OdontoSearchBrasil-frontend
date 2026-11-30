@@ -179,6 +179,54 @@
           <v-icon size="18" color="primary">mdi-lightbulb-outline</v-icon>
           <span class="text-body-2 ml-2"><strong>Dica</strong> &nbsp; Use os botões "Arcada Superior" e "Arcada Inferior" para selecionar todos os dentes de uma arcada de uma vez.</span>
         </div>
+
+        <!-- Terceiros molares: redução de escopo -->
+        <v-card id="terceiros-molares" variant="outlined" rounded="lg" class="mt-4">
+          <v-card-text class="pa-4 text-body-2">
+            <div class="d-flex align-center text-subtitle-1 font-weight-bold mb-2" style="gap: 8px">
+              <v-icon color="warning" size="20">mdi-alert-outline</v-icon>
+              Terceiros molares (18, 28, 38 e 48)
+            </div>
+            <p class="text-medium-emphasis mb-3">
+              Os terceiros molares podem ser incluídos no padrão, mas reduzem o escopo do banco usado no cálculo.
+              No SB Brasil 2023, esses dentes têm registro válido para menos da metade dos participantes; dentes não
+              erupcionados, por exemplo, não entram no cálculo.
+            </p>
+
+            <div class="tm-grid mb-3">
+              <div>
+                <div class="text-caption font-weight-bold mb-1">Registros válidos por dente</div>
+                <div v-for="d in terceirosMolares" :key="d.dente" class="d-flex justify-space-between text-caption py-1 tm-row">
+                  <span>Dente {{ d.dente }}</span>
+                  <span>{{ d.n }} de {{ totalFmt }} ({{ d.pct }})</span>
+                </div>
+                <div class="d-flex justify-space-between text-caption py-1 tm-row">
+                  <span>Os quatro ao mesmo tempo</span>
+                  <span>13.099 de {{ totalFmt }} (39,1%)</span>
+                </div>
+              </div>
+              <div>
+                <div class="text-caption font-weight-bold mb-1">Por faixa etária (dente 18)</div>
+                <div v-for="f in terceirosPorFaixa" :key="f.faixa" class="d-flex justify-space-between text-caption py-1 tm-row">
+                  <span>{{ f.faixa }}</span>
+                  <span>{{ f.texto }}</span>
+                </div>
+              </div>
+            </div>
+
+            <p class="mb-2">
+              <strong>Por que isso importa:</strong> participantes sem registro válido nesses dentes não podem
+              corresponder ao padrão, mas continuam no total da população. Por isso a frequência tende a ficar menor e
+              o padrão pode parecer mais raro do que realmente é. Com o filtro de 12 anos, nenhum participante pode
+              corresponder a um padrão que inclua terceiros molares.
+            </p>
+            <p class="mb-0">
+              <strong>Recomendação:</strong> inclua os terceiros molares apenas quando a condição deles for relevante
+              para a identificação; caso contrário, marque-os como Ignorar (/). Ao calcular um padrão com terceiros
+              molares, a plataforma pede uma confirmação.
+            </p>
+          </v-card-text>
+        </v-card>
       </section>
 
       <!-- ─────────────── 4. Significado das cores ─────────────── -->
@@ -432,9 +480,34 @@
 </template>
 
 <script setup lang="ts">
-import { ref, onMounted, onUnmounted } from 'vue'
+import { ref, onMounted, onUnmounted, nextTick } from 'vue'
 import Odontogram from '@/components/Odontogram.vue'
 import type { DenteResult } from '@/types'
+import { TERCEIROS_MOLARES_VALIDOS, TOTAL_PARTICIPANTES } from '@/types'
+
+// ── Terceiros molares (seção 3) ───────────────────────────────────────────────
+
+const fmtPct = (n: number, total: number) =>
+  `${(100 * n / total).toLocaleString('pt-BR', { minimumFractionDigits: 1, maximumFractionDigits: 1 })}%`
+
+const totalFmt = TOTAL_PARTICIPANTES.toLocaleString('pt-BR')
+
+const terceirosMolares = Object.entries(TERCEIROS_MOLARES_VALIDOS).map(([dente, n]) => ({
+  dente,
+  n: n.toLocaleString('pt-BR'),
+  pct: fmtPct(n, TOTAL_PARTICIPANTES),
+}))
+
+// Registros válidos do dente 18 por faixa etária (SB Brasil 2023)
+const terceirosPorFaixa = [
+  { faixa: '12 anos',    validos: 0,    total: 6703 },
+  { faixa: '15–19 anos', validos: 1867, total: 8053 },
+  { faixa: '35–44 anos', validos: 6146, total: 9019 },
+  { faixa: '65–74 anos', validos: 8373, total: 9736 },
+].map((f) => ({
+  faixa: f.faixa,
+  texto: `${f.validos.toLocaleString('pt-BR')} de ${f.total.toLocaleString('pt-BR')} (${fmtPct(f.validos, f.total)})`,
+}))
 
 // ── Sections ──────────────────────────────────────────────────────────────────
 
@@ -470,6 +543,13 @@ onMounted(() => {
 
   window.addEventListener('scroll', update, { passive: true })
   update()
+
+  // Abre direto num trecho do guia quando a URL traz uma âncora (ex.: /guia#terceiros-molares)
+  // (espera o layout terminar: os odontogramas acima mudam a altura da página)
+  if (window.location.hash) {
+    const alvo = window.location.hash.slice(1)
+    nextTick(() => setTimeout(() => document.getElementById(alvo)?.scrollIntoView({ block: 'start' }), 300))
+  }
   cleanupScroll = () => window.removeEventListener('scroll', update)
 })
 
@@ -885,6 +965,15 @@ const negativas = [
   user-select: none !important;
 }
 
+/* ── Terceiros molares ── */
+#terceiros-molares { scroll-margin-top: 80px; }
+.tm-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+}
+.tm-row { border-bottom: 1px solid rgba(0, 0, 0, 0.06); }
+
 /* ── Responsive ── */
 @media (max-width: 1100px) {
   .boas-grid { grid-template-columns: 1fr 1fr; }
@@ -895,5 +984,6 @@ const negativas = [
   .guia-sidebar { display: none; }
   .mock-grid-2  { grid-template-columns: 1fr; }
   .boas-grid    { grid-template-columns: 1fr; }
+  .tm-grid      { grid-template-columns: 1fr; }
 }
 </style>
