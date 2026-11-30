@@ -141,6 +141,30 @@
             </v-card>
           </div>
         </div>
+
+        <!-- Idade estimada fora das faixas do SB Brasil -->
+        <v-card id="idade-fora-das-faixas" variant="outlined" rounded="lg" class="mt-4">
+          <v-card-text class="pa-4 text-body-2">
+            <div class="d-flex align-center text-subtitle-1 font-weight-bold mb-2" style="gap: 8px">
+              <v-icon color="primary" size="20">mdi-account-question-outline</v-icon>
+              Idade estimada fora das faixas etárias
+            </div>
+            <p class="text-medium-emphasis mb-3">
+              O SB Brasil 2023 examinou apenas quatro faixas etárias: 12, 15–19, 35–44 e 65–74 anos. Se a idade
+              estimada do indivíduo não estiver em nenhuma delas, marque a faixa imediatamente abaixo e a
+              imediatamente acima.
+            </p>
+            <div class="faixa-fora-grid">
+              <template v-for="f in faixasForaDoEscopo" :key="f.idade">
+                <span class="text-caption font-weight-medium faixa-fora-cell">Idade estimada: {{ f.idade }}</span>
+                <span class="text-caption faixa-fora-cell">
+                  Marque:
+                  <v-chip v-for="m in f.marcar" :key="m" size="x-small" variant="tonal" color="primary" class="ml-1">{{ m }}</v-chip>
+                </span>
+              </template>
+            </div>
+          </v-card-text>
+        </v-card>
       </section>
 
       <!-- ─────────────── 3. Como preencher o odontograma ─────────────── -->
@@ -178,6 +202,11 @@
         <div class="dica-bar mt-4">
           <v-icon size="18" color="primary">mdi-lightbulb-outline</v-icon>
           <span class="text-body-2 ml-2"><strong>Dica</strong> &nbsp; Use os botões "Arcada Superior" e "Arcada Inferior" para selecionar todos os dentes de uma arcada de uma vez.</span>
+        </div>
+
+        <div class="dica-bar mt-3" style="flex-wrap: nowrap">
+          <v-icon size="18" color="primary" class="flex-shrink-0">mdi-information-outline</v-icon>
+          <span class="text-body-2 ml-2" style="flex: 1; min-width: 0"><strong>Dentes ignorados</strong> &nbsp; Dentes marcados como Ignorar (/) não entram no cálculo. Informe a condição de pelo menos um dente: se todos estiverem ignorados, o botão Calcular fica desabilitado.</span>
         </div>
 
         <!-- Terceiros molares: redução de escopo -->
@@ -281,8 +310,16 @@
           <!-- Result card mockup -->
           <v-card variant="outlined" rounded="lg">
             <v-card-text class="pa-4">
-              <div class="text-subtitle-1 font-weight-bold">Resultado da análise</div>
-              <div class="text-caption text-medium-emphasis mb-3">Identificação por padrão dentário</div>
+              <div class="d-flex align-start justify-space-between mb-3">
+                <div>
+                  <div class="text-subtitle-1 font-weight-bold">Resultado da análise</div>
+                  <div class="text-caption text-medium-emphasis">Identificação por padrão dentário</div>
+                </div>
+                <div class="d-flex flex-column align-end ml-2 flex-shrink-0">
+                  <v-chip size="small" variant="flat" color="blue-grey" class="font-weight-bold">POPD Muito Alta</v-chip>
+                  <span class="text-caption text-medium-emphasis mt-1">Potencial individualizador: Muito baixo</span>
+                </div>
+              </div>
               <div class="text-body-2 mb-1 d-flex align-center" style="gap:6px"><v-icon size="14">mdi-account-outline</v-icon> Examinador: <strong>Pesquisador</strong></div>
               <div class="text-body-2 mb-1 d-flex align-center" style="gap:6px"><v-icon size="14">mdi-file-document-outline</v-icon> Número do exame (NIC): <strong>2026/1010</strong></div>
               <div class="text-body-2 mb-1 d-flex align-center" style="gap:6px"><v-icon size="14">mdi-badge-account-outline</v-icon> Matrícula: <strong>0004</strong></div>
@@ -329,6 +366,7 @@
                 <div class="text-subtitle-1 font-weight-bold mb-2">Interpretação</div>
                 <p class="text-body-2 text-medium-emphasis">A frequência representa o quanto um padrão semelhante ocorre na população.</p>
                 <p class="text-body-2 text-medium-emphasis mt-2">Quanto menor a frequência, menor a POPD e maior o potencial individualizador do padrão dentário.</p>
+                <p class="text-body-2 text-medium-emphasis mt-2">Abaixo da categoria POPD, o resultado mostra o potencial individualizador associado a ela.</p>
                 <div class="text-subtitle-1 font-weight-bold mt-4 mb-3 c-primary">Classificação da Probabilidade de Ocorrência do Padrão Dentário (POPD)</div>
                 <div class="popd-table mt-2">
                   <template v-for="r in raridades" :key="r.nome">
@@ -485,6 +523,16 @@ import { ref, onMounted, onUnmounted, nextTick } from 'vue'
 import Odontogram from '@/components/Odontogram.vue'
 import type { DenteResult } from '@/types'
 import { TERCEIROS_MOLARES_VALIDOS, TOTAL_PARTICIPANTES } from '@/types'
+
+// ── Idade fora das faixas (seção 2) ───────────────────────────────────────────
+// Faixa imediatamente abaixo + imediatamente acima (sempre vizinhas na lista,
+// o que o filtro de idade calcula corretamente como um intervalo contínuo).
+const faixasForaDoEscopo = [
+  { idade: '13 a 14 anos',    marcar: ['12 anos', '15–19 anos'] },
+  { idade: '20 a 34 anos',    marcar: ['15–19 anos', '35–44 anos'] },
+  { idade: '45 a 64 anos',    marcar: ['35–44 anos', '65–74 anos'] },
+  { idade: 'acima de 74 anos', marcar: ['65–74 anos'] },
+]
 
 // ── Terceiros molares (seção 3) ───────────────────────────────────────────────
 
@@ -672,7 +720,7 @@ const dentesRuim: DenteResult[] = [
 
 const boasPraticas = [
   'Informe apenas condições observadas com segurança no exame.',
-  'Utilize "Ignorar (/)" quando a condição do dente não puder ser determinada.',
+  'Utilize "Ignorar (/)" quando a condição do dente não puder ser determinada. Dentes ignorados não entram no cálculo, por isso informe a condição de pelo menos um dente.',
   'Preencha todos os dentes e todos os espaços com a condição correspondente.',
   'Revise o diagrama odontológico antes de calcular a frequência.',
   'Quanto maior o número de dentes corretamente registrados, maior a precisão da frequência estimada.',
@@ -964,6 +1012,20 @@ const negativas = [
   pointer-events: none !important;
   cursor: default !important;
   user-select: none !important;
+}
+
+/* ── Idade fora das faixas ── */
+#idade-fora-das-faixas { scroll-margin-top: 80px; }
+.faixa-fora-grid {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  column-gap: 24px;
+}
+.faixa-fora-cell {
+  display: flex;
+  align-items: center;
+  padding: 6px 0;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.06);
 }
 
 /* ── Terceiros molares ── */
