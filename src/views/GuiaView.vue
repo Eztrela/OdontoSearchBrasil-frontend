@@ -537,19 +537,19 @@ const cores = [
 // ── Section 5 ─────────────────────────────────────────────────────────────────
 
 const raridades = [
-  { color: '#F44336', faixa: '≤ 0,01% ou sem correspondências', nome: 'POPD Muito Alta',  desc: 'Muito alto potencial individualizador' },
-  { color: '#FF5722', faixa: '> 0,01% e ≤ 0,1%',              nome: 'POPD Alta',         desc: 'Alto potencial individualizador' },
-  { color: '#FB8C00', faixa: '> 0,1% e ≤ 1%',                 nome: 'POPD Moderada',     desc: 'Potencial individualizador moderado' },
-  { color: '#4CAF50', faixa: '> 1% e ≤ 10%',                  nome: 'POPD Baixa',        desc: 'Baixo potencial individualizador' },
-  { color: '#607D8B', faixa: '> 10%',                          nome: 'POPD Muito Baixa',  desc: 'Muito baixo potencial individualizador' },
+  { color: '#F44336', faixa: '≤ 0,01% ou sem correspondências', nome: 'POPD Muito Baixa', desc: 'Potencial individualizador muito alto' },
+  { color: '#FF5722', faixa: '> 0,01% e ≤ 0,1%',              nome: 'POPD Baixa',       desc: 'Potencial individualizador alto' },
+  { color: '#FB8C00', faixa: '> 0,1% e ≤ 1%',                 nome: 'POPD Moderada',    desc: 'Potencial individualizador moderado' },
+  { color: '#4CAF50', faixa: '> 1% e ≤ 10%',                  nome: 'POPD Alta',        desc: 'Potencial individualizador baixo' },
+  { color: '#607D8B', faixa: '> 10%',                          nome: 'POPD Muito Alta',  desc: 'Potencial individualizador muito baixo' },
 ]
 
 // ── Section 6 ─────────────────────────────────────────────────────────────────
 
 const historico = [
-  { nic: '2026/1212', examinador: 'Pesquisador', data: '19/08/2026, 19:21', freq: '94.5207%', raridade: 'POPD Muito Baixa', cor: 'success', corresp: '8.463 / 9.019' },
-  { nic: '2026/1010', examinador: 'Pesquisador', data: '14/08/2026, 13:45', freq: '0.0000%',  raridade: 'POPD Muito Alta',  cor: 'error',   corresp: '0 / 9.019' },
-  { nic: '2026/0123', examinador: 'Pesquisador', data: '14/08/2026, 13:42', freq: '0.0000%',  raridade: 'POPD Muito Alta',  cor: 'error',   corresp: '0 / 6.143' },
+  { nic: '2026/1212', examinador: 'Pesquisador', data: '19/08/2026, 19:21', freq: '94.5207%', raridade: 'POPD Muito Alta',  cor: 'blue-grey', corresp: '8.463 / 9.019' },
+  { nic: '2026/1010', examinador: 'Pesquisador', data: '14/08/2026, 13:45', freq: '0.0000%',  raridade: 'POPD Muito Baixa', cor: 'error',     corresp: '0 / 9.019' },
+  { nic: '2026/0123', examinador: 'Pesquisador', data: '14/08/2026, 13:42', freq: '0.0000%',  raridade: 'POPD Muito Baixa', cor: 'error',     corresp: '0 / 6.143' },
 ]
 
 // ── Section 7 ─────────────────────────────────────────────────────────────────

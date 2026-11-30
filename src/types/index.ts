@@ -146,12 +146,14 @@ export const STATUS_COLORS: Record<string, string> = {
   ignorar: '#FFC107',
 }
 
+// Cores por faixa de frequência: vermelho = padrão mais raro (POPD muito baixa,
+// potencial individualizador muito alto).
 export const RARIDADE_COLORS: Record<string, string> = {
-  muito_alta:  'error',
-  alta:        'deep-orange',
+  muito_baixa: 'error',
+  baixa:       'deep-orange',
   moderada:    'warning',
-  baixa:       'success',
-  muito_baixa: 'blue-grey',
+  alta:        'success',
+  muito_alta:  'blue-grey',
 }
 
 export const TOOTH_NAMES: Record<number, string> = {
@@ -190,9 +192,18 @@ export const TOOTH_NAMES: Record<number, string> = {
 }
 
 export const RARIDADE_LABELS: Record<string, string> = {
-  muito_alta:  'POPD Muito Alta',
-  alta:        'POPD Alta',
-  moderada:    'POPD Moderada',
-  baixa:       'POPD Baixa',
   muito_baixa: 'POPD Muito Baixa',
+  baixa:       'POPD Baixa',
+  moderada:    'POPD Moderada',
+  alta:        'POPD Alta',
+  muito_alta:  'POPD Muito Alta',
+}
+
+// Potencial individualizador associado a cada categoria POPD (Quadro 1).
+export const RARIDADE_POTENCIAL: Record<string, string> = {
+  muito_baixa: 'Muito alto',
+  baixa:       'Alto',
+  moderada:    'Moderado',
+  alta:        'Baixo',
+  muito_alta:  'Muito baixo',
 }

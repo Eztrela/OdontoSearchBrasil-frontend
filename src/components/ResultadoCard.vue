@@ -8,14 +8,19 @@
           <div class="text-h6 font-weight-bold">Resultado da análise</div>
           <div class="text-caption text-medium-emphasis">Identificação por padrão dentário</div>
         </div>
-        <v-chip
-          :color="raridadeColor"
-          size="small"
-          variant="flat"
-          class="font-weight-bold mt-1 ml-2 flex-shrink-0"
-        >
-          {{ raridadeLabel }}
-        </v-chip>
+        <div class="d-flex flex-column align-end mt-1 ml-2 flex-shrink-0">
+          <v-chip
+            :color="raridadeColor"
+            size="small"
+            variant="flat"
+            class="font-weight-bold"
+          >
+            {{ raridadeLabel }}
+          </v-chip>
+          <span v-if="raridadePotencial" class="text-caption text-medium-emphasis mt-1 text-right">
+            Potencial individualizador: {{ raridadePotencial }}
+          </span>
+        </div>
       </div>
 
       <!-- Examiner + NIC -->
@@ -115,7 +120,7 @@
 <script setup lang="ts">
 import { computed } from 'vue'
 import type { ResultadoBusca, StatusDente } from '@/types'
-import { RARIDADE_COLORS, RARIDADE_LABELS, STATUS_COLORS, TOOTH_NAMES } from '@/types'
+import { RARIDADE_COLORS, RARIDADE_LABELS, RARIDADE_POTENCIAL, STATUS_COLORS, TOOTH_NAMES } from '@/types'
 
 interface DenteInfo {
   numeroIso: number
@@ -140,6 +145,7 @@ const props = defineProps<{
 
 const raridadeColor = computed(() => RARIDADE_COLORS[props.resultado.raridade] ?? 'grey')
 const raridadeLabel = computed(() => RARIDADE_LABELS[props.resultado.raridade] ?? props.resultado.raridade)
+const raridadePotencial = computed(() => RARIDADE_POTENCIAL[props.resultado.raridade] ?? null)
 
 // ── Frequency formatting ──────────────────────────────────────────────────────
 
