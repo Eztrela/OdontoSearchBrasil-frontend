@@ -10,7 +10,8 @@
         <p class="mb-3">
           {{ dentes.length === 1 ? 'O terceiro molar' : 'Os terceiros molares' }} (<strong>{{ dentesLabel }}</strong>)
           {{ dentes.length === 1 ? 'tem' : 'têm' }} registro válido para menos da metade dos participantes do
-          SB Brasil 2023, e nenhum aos 12 anos. Por isso, o padrão pode parecer mais raro do que realmente é.
+          SB Brasil 2023, e nenhum aos 12 anos. Por isso, a frequência pode ficar subestimada, resultando em
+          uma POPD mais baixa e um potencial individualizador mais alto do que o real.
         </p>
 
         <v-alert v-if="somenteDozeAnos" type="error" variant="tonal" density="compact" class="mb-3">

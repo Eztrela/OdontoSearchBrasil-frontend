@@ -216,8 +216,9 @@
 
             <p class="mb-2">
               <strong>Por que isso importa:</strong> participantes sem registro válido nesses dentes não podem
-              corresponder ao padrão, mas continuam no total da população. Por isso a frequência tende a ficar menor e
-              o padrão pode parecer mais raro do que realmente é. Com o filtro de 12 anos, nenhum participante pode
+              corresponder ao padrão, mas continuam no total da população. Por isso a frequência tende a ficar
+              subestimada, resultando em uma POPD mais baixa e um potencial individualizador mais alto do que o real.
+              Com o filtro de 12 anos, nenhum participante pode
               corresponder a um padrão que inclua terceiros molares.
             </p>
             <p class="mb-0">
