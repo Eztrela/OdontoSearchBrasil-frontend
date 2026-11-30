@@ -84,7 +84,7 @@
               :disabled="!canSubmit"
               :loading="loading"
               prepend-icon="mdi-calculator"
-              @click="calcular"
+              @click="onCalcularClick"
             >
               Calcular Frequência
             </v-btn>
@@ -117,6 +117,14 @@
       </v-col>
     </v-row>
 
+    <!-- Aviso: terceiros molares reduzem o escopo do banco -->
+    <AvisoTerceirosMolares
+      v-model="avisoTerceiros"
+      :dentes="terceirosInformados"
+      :faixas="faixasEtarias"
+      @confirmar="calcular"
+    />
+
     <!-- Error snackbar -->
     <v-snackbar v-model="snackbar" color="error" timeout="5000" multi-line>
       {{ snackbarMsg }}
@@ -131,8 +139,10 @@
 import { ref, computed } from 'vue'
 import { useRouter } from 'vue-router'
 import type { ToothState } from '@/types'
+import { TERCEIROS_MOLARES } from '@/types'
 import { createBusca, calcularBusca, cancelarBusca } from '@/api/client'
 import Odontogram from '@/components/Odontogram.vue'
+import AvisoTerceirosMolares from '@/components/AvisoTerceirosMolares.vue'
 import axios from 'axios'
 
 const router = useRouter()
@@ -209,6 +219,24 @@ const todosIgnorados = computed(() => selectedCount.value > 0 && avaliadosCount.
 const canSubmit = computed(
   () => nicValid.value && avaliadosCount.value > 0,
 )
+
+// Terceiros molares com condição informada → pedir confirmação antes de calcular
+const avisoTerceiros = ref(false)
+const terceirosInformados = computed(() =>
+  teeth.value
+    .filter((t) => TERCEIROS_MOLARES.includes(t.numeroIso) && t.statusInformado !== null && !t.ignorar)
+    .map((t) => t.numeroIso)
+    .sort((a, b) => a - b),
+)
+
+function onCalcularClick() {
+  if (!canSubmit.value) return
+  if (terceirosInformados.value.length > 0) {
+    avisoTerceiros.value = true
+    return
+  }
+  calcular()
+}
 
 // ─── Handlers ─────────────────────────────────────────────────────────────────
 

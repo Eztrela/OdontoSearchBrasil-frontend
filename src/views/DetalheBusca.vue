@@ -231,13 +231,21 @@
             prepend-icon="mdi-calculator"
             :loading="recalcLoading"
             :disabled="editAvaliadosCount === 0"
-            @click="recalcular"
+            @click="onRecalcularClick"
           >
             Recalcular
           </v-btn>
         </v-card-actions>
       </v-card>
     </v-dialog>
+
+    <!-- Aviso: terceiros molares reduzem o escopo do banco -->
+    <AvisoTerceirosMolares
+      v-model="avisoTerceiros"
+      :dentes="editTerceirosInformados"
+      :faixas="editFaixas"
+      @confirmar="recalcular"
+    />
 
     <!-- Confirm cancel dialog -->
     <v-dialog v-model="confirmarCancelamento" max-width="380">
@@ -269,8 +277,10 @@
 <script setup lang="ts">
 import { ref, computed, onMounted } from 'vue'
 import type { BuscaDetalhe, DenteResult, ToothState } from '@/types'
+import { TERCEIROS_MOLARES } from '@/types'
 import { getBusca, cancelarBusca, atualizarBusca, calcularBusca } from '@/api/client'
 import Odontogram from '@/components/Odontogram.vue'
+import AvisoTerceirosMolares from '@/components/AvisoTerceirosMolares.vue'
 import ResultadoCard from '@/components/ResultadoCard.vue'
 import axios from 'axios'
 
@@ -356,6 +366,24 @@ function abrirEdicao() {
 
 function onEditTeethChange(updated: ToothState[]) {
   editTeeth.value = updated
+}
+
+// Terceiros molares com condição informada → pedir confirmação antes de recalcular
+const avisoTerceiros = ref(false)
+const editTerceirosInformados = computed(() =>
+  editTeeth.value
+    .filter((t) => TERCEIROS_MOLARES.includes(t.numeroIso) && t.statusInformado !== null && !t.ignorar)
+    .map((t) => t.numeroIso)
+    .sort((a, b) => a - b),
+)
+
+function onRecalcularClick() {
+  if (editAvaliadosCount.value === 0) return
+  if (editTerceirosInformados.value.length > 0) {
+    avisoTerceiros.value = true
+    return
+  }
+  recalcular()
 }
 
 async function recalcular() {

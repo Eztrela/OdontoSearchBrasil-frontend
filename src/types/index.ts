@@ -199,6 +199,19 @@ export const RARIDADE_LABELS: Record<string, string> = {
   muito_alta:  'POPD Muito Alta',
 }
 
+// ── Terceiros molares ────────────────────────────────────────────────────────
+// Registros válidos no banco (SB Brasil 2023, recodificado; 6–9 e vazios excluídos).
+// Participantes sem registro válido não podem corresponder ao padrão, mas
+// continuam no denominador. Aos 12 anos não há nenhum registro válido.
+export const TOTAL_PARTICIPANTES = 33511
+export const TERCEIROS_MOLARES_VALIDOS: Record<number, number> = {
+  18: 16386,
+  28: 16491,
+  38: 15617,
+  48: 15794,
+}
+export const TERCEIROS_MOLARES = Object.keys(TERCEIROS_MOLARES_VALIDOS).map(Number)
+
 // Potencial individualizador associado a cada categoria POPD (Quadro 1).
 export const RARIDADE_POTENCIAL: Record<string, string> = {
   muito_baixa: 'Muito alto',
