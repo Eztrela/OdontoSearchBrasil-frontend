@@ -369,11 +369,15 @@
                 <p class="text-body-2 text-medium-emphasis mt-2">Abaixo da categoria POPD, o resultado mostra o potencial individualizador associado a ela.</p>
                 <div class="text-subtitle-1 font-weight-bold mt-4 mb-3 c-primary">Classificação da Probabilidade de Ocorrência do Padrão Dentário (POPD)</div>
                 <div class="popd-table mt-2">
+                  <span class="popd-head" />
+                  <span class="popd-head">Categoria POPD</span>
+                  <span class="popd-head">Frequência ponderada</span>
+                  <span class="popd-head">Potencial individualizador</span>
                   <template v-for="r in raridades" :key="r.nome">
-                    <span class="g-dot" :style="{ background: r.color }" />
-                    <span class="text-caption font-weight-medium">{{ r.nome }}</span>
-                    <span class="text-caption text-medium-emphasis">{{ r.faixa }}</span>
-                    <span class="text-caption text-disabled">{{ r.desc }}</span>
+                    <span class="popd-cell"><span class="g-dot" :style="{ background: r.color }" /></span>
+                    <span class="popd-cell text-caption font-weight-medium">{{ r.nome }}</span>
+                    <span class="popd-cell text-caption text-medium-emphasis">{{ r.faixa }}</span>
+                    <span class="popd-cell text-caption text-medium-emphasis">{{ r.potencial }}</span>
                   </template>
                 </div>
               </v-card-text>
@@ -659,18 +663,19 @@ const cores = [
   { key: '1',       color: '#F44336', label: 'Cariado',             desc: 'Dente com lesão de cárie ativa.' },
   { key: '2',       color: '#FF9800', label: 'Restaurado c/ cárie', desc: 'Dente restaurado que apresenta cárie secundária.' },
   { key: '3',       color: '#2196F3', label: 'Restaurado s/ cárie', desc: 'Dente restaurado sem presença de cárie.' },
-  { key: '4',       color: '#212121', label: 'Ausente',             desc: 'Dente ausente (extraído ou não irrompido).' },
+  { key: '4',       color: '#212121', label: 'Ausente',             desc: 'Dente perdido por cárie ou por outras razões.' },
   { key: 'ignorar', color: '#FFC107', label: 'Ignorar (/)',         desc: 'Condição do dente não deve ser considerada no cálculo.' },
 ]
 
 // ── Section 5 ─────────────────────────────────────────────────────────────────
 
 const raridades = [
-  { color: '#F44336', faixa: '≤ 0,01% ou sem correspondências', nome: 'POPD Muito Baixa', desc: 'Potencial individualizador muito alto' },
-  { color: '#FF5722', faixa: '> 0,01% e ≤ 0,1%',              nome: 'POPD Baixa',       desc: 'Potencial individualizador alto' },
-  { color: '#FB8C00', faixa: '> 0,1% e ≤ 1%',                 nome: 'POPD Moderada',    desc: 'Potencial individualizador moderado' },
-  { color: '#4CAF50', faixa: '> 1% e ≤ 10%',                  nome: 'POPD Alta',        desc: 'Potencial individualizador baixo' },
-  { color: '#607D8B', faixa: '> 10%',                          nome: 'POPD Muito Alta',  desc: 'Potencial individualizador muito baixo' },
+  //   (espaço inseparável) mantém o símbolo junto do valor ao quebrar a linha
+  { color: '#F44336', faixa: 'Sem correspondência ou ≤ 0,01%', nome: 'POPD Muito Baixa', potencial: 'Muito alto' },
+  { color: '#FF5722', faixa: '> 0,01% e ≤ 0,1%',          nome: 'POPD Baixa',       potencial: 'Alto' },
+  { color: '#FB8C00', faixa: '> 0,1% e ≤ 1%',             nome: 'POPD Moderada',    potencial: 'Moderado' },
+  { color: '#4CAF50', faixa: '> 1% e ≤ 10%',              nome: 'POPD Alta',        potencial: 'Baixo' },
+  { color: '#607D8B', faixa: '> 10%',                           nome: 'POPD Muito Alta',  potencial: 'Muito baixo' },
 ]
 
 // ── Section 6 ─────────────────────────────────────────────────────────────────
@@ -949,10 +954,24 @@ const negativas = [
 /* ── POPD table ── */
 .popd-table {
   display: grid;
-  grid-template-columns: 13px auto auto 1fr;
-  align-items: center;
+  grid-template-columns: 13px auto 1fr auto;
   column-gap: 10px;
-  row-gap: 5px;
+}
+.popd-head {
+  font-size: 0.7rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: rgba(0, 0, 0, 0.55);
+  padding-bottom: 6px;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.12);
+  align-self: end;
+}
+.popd-cell {
+  display: flex;
+  align-items: center;
+  padding: 7px 0;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.06);
 }
 
 /* ── Dot ── */
